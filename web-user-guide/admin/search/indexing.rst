@@ -1,10 +1,11 @@
 Indexing
 ========
 
-Summary
--------
+The `search engine <https://www.elastic.co/elasticsearch/>`_ is based on indexed documents. Each index can be rebuilt without affecting the history of changes and the publication status of the documents. Go to **Settings > Indexing** to rebuild them, one by one or all at once with *Rebuild all indices*.
 
-The `search engine <https://www.elastic.co/elasticsearch/>`_ is based on indexed documents. Each index can be rebuilt without affecting the history of changes and the publication status of the documents.
+.. note::
+
+  The published documents that are missing from the search index can also be indexed individually from the :doc:`../content/statistics` page.
 
 Definitions
 -----------
@@ -16,7 +17,7 @@ Definitions
   * - Type
     - Description
   * - **All**
-    - Indices about any type of document: network, study, dataset (and associated variables), file, person.
+    - Indices about any type of document: network, study, dataset (and associated variables), file, person, taxonomy.
   * - **Networks**
     - Index that allows to search for networks.
   * - **Individual Studies / Harmonization Initiatives**
@@ -39,6 +40,6 @@ Definitions
 .. note::
   In order to keep the inferred annotations of individual studies up-to-date, the order of indexing must be as follows:
 
-  #. Index the collected datasets which will index their associated vatiables as well.
+  #. Index the collected datasets which will index their associated variables as well.
 
   #. Index the individual studies to update the inferred variable annotations.

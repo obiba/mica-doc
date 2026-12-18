@@ -1,0 +1,6 @@
+Search
+======
+
+.. toctree::
+  taxonomies
+  indexing

@@ -1,31 +1,24 @@
 Translations
 ============
 
-Summary
--------
+The texts of the public site can be customized per language, in any of the languages defined in the :doc:`general` settings. Go to **Settings > Translations** to manage them.
 
-The Mica's interface can be translated in any language defined in the General Administration. Note that after a language has been added and translations done in the different documents, the content of the site needs to be re-indexed.
+Mica is already translated in English and French by built-in translations. A translation is a key-value pair: a customized value is highlighted and can be reset to its default. Custom keys, without a default, can be added (*Add key*, using the dotted path of the key, for instance ``global.my-text``) and removed. The translations can be filtered by key or text, and restricted to the customized ones.
 
-Definition
-----------
+.. note::
 
-A translation is a key-Value pair that can be added, edited or specified for all configured languages. A translation list is composed of build-in
-translations and custom translations added through the interface. Note that Mica is already translated in French and English through the build-in
-translation stored as an application config file.
+  To change a text of the administration application, add its key with the ``admin.`` prefix, for example ``admin.dataset.harmonized_tables`` for the "Study-specific tables" title of a harmonization protocol. The keys of the administration texts can be found in the `English bundle <https://github.com/obiba/mica2/blob/master/mica-ui/src/i18n/en/index.js>`_ (the key is the path to the text, joined with dots).
 
-Operations
-----------
+Export and Import
+-----------------
 
-Adding translations can be done one key at a time (Add Entry) or by importing a translation file (Import Translation).
+The translations can be exported:
 
+* in JSON format (all languages): the custom translations, to be imported back,
+* in Gettext format (one language): the complete translations, default and custom.
 
-Add Entry
-~~~~~~~~~
+A JSON file of custom translations can be imported. When the import is not merged, the current custom translations are replaced.
 
-First, choose a target language by clicking on a language tab. Then, click on "Add Translation" then on "Add entry" to display the New Translation Entry form. Fill in the Name (key) and Value (Translation) and click on Ok. Scroll down and click on "Save", a new translation key is added. This key should be specified in all the other languages (cf. the "Search/Edit a translation" section).
+.. note::
 
-Import Translation
-~~~~~~~~~~~~~~~~~~
-
-Instead of being created once at a time, custom translations can be added to the application in one action. Click on "Add Translation" then on
-"Import Translations", click on "choose file" to choose a translation file (in JSON format). Once the file is uploaded, click on Import.
+  After a language has been added and the translations done in the different documents, the content of the site needs to be re-indexed.

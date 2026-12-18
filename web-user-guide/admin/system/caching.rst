@@ -1,18 +1,25 @@
 Caching
 =======
 
-Summary
--------
+Various caches help Mica to be more responsive. After a cache was cleared, it is rebuilt during the flow of queries. Go to **Settings > Caching** to manage them.
 
-The Administration menu is available to users with the role ``mica-administrator``. This menu gives access to server configuration and status.
+.. list-table::
+  :widths: 30 70
+  :header-rows: 1
 
-Definitions
------------
+  * - Cache
+    - Description
+  * - **Mica configuration**
+    - Mica system various settings. Cache is automatically cleared each time the configuration is updated.
+  * - **Variable taxonomies**
+    - Taxonomies from the primary Opal server (if enabled) and other sources (plugins). To be cleared after taxonomies have been updated.
+  * - **Aggregations metadata**
+    - Acronyms and names of published studies, networks etc. that are used to decorate search results. Cache is automatically cleared each time a new publication is made.
+  * - **Dataset variables statistics**
+    - For each dataset, variable summaries are extracted from remote Opal servers. Cache is automatically cleared after a dataset is published.
+  * - **Authorizations**
+    - Anything accessed in Mica requires authorization. Cache is automatically cleared after a permission is updated.
 
-All available caches are listed in the first table under Type . If one or many of these caches becomes desynchronized or do not behave as
-expected, you may trash the content of the cache so that it will have to be rebuilt. This is done using the trash can icon under the title Action .
+Each cache can be cleared with its *Clear* action, and all of them at once with *Clear all caches*.
 
-There is also an option to build the cache for Dataset variables statistics by clicking the play icon at the right. This specific cache is, by far, the
-biggest of those used by Mica and may take seconds to hours to build depending on the size of the dataset and various other factors. Having a
-control over the build is convenient since, for instance, one may want to disconnect Opal from Mica, since the cache is built from the data
-contained in Opal, the cache has to be functional before the disconnection so that it may continue to work.
+The *Dataset variables statistics* cache can also be built explicitly with its *Build* action. This specific cache is, by far, the biggest of those used by Mica and may take seconds to hours to build depending on the size of the datasets. Having a control over the build is convenient: for instance, before disconnecting Opal from Mica, the cache has to be built so that the variable summaries remain available.

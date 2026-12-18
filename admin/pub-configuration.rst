@@ -3,7 +3,7 @@
 Public Pages Configuration
 ==========================
 
-Starting from Mica 4.0, the administration user interface is distinct from the public pages, i.e. pages that are to be accessed by regular users. These pages are based on templates that can be customized, extended or overridden. The template engine that is used is `FreeMarker <https://freemarker.apache.org/>`_ which has a clean and powerful syntax.
+Starting from Mica 4.0, the administration application (served at ``/admin``) is distinct from the public pages, i.e. pages that are to be accessed by regular users. These pages are based on templates that can be customized, extended or overridden. The template engine that is used is `FreeMarker <https://freemarker.apache.org/>`_ which has a clean and powerful syntax.
 
 Page Templates
 --------------
@@ -429,6 +429,22 @@ The override of the template is done by installing a file with same name, at the
       └── templates
           └── <template name>.ftl
 
+.. _pub-templates-escaping:
+
+Escaping
+~~~~~~~~
+
+Starting from Mica 8.0, the templates are HTML-escaped automatically: every value printed with ``${...}`` is escaped, which protects the pages, custom ones included, against script injection. When writing or overriding a template:
+
+* do not use ``?html`` (it is an error) nor ``esc(...)`` (it returns the value unchanged);
+* put each ``<script>`` block that prints values inside ``<#outputformat "plainText">`` ... ``</#outputformat>``, and print the text values there with ``?js_string``;
+* print a translation with ``<@message "code"/>`` in the page body, with ``${messageJs("code")}`` in a script, a script attribute or a Vue expression, and with ``${messageAttr("code")}`` in another HTML attribute;
+* print trusted HTML with ``?no_esc``, and Markdown inside a ``<template>`` with ``templateSafe(...)``; never print with ``?no_esc`` values that come from the user or the request (user names, profile attributes, URL parameters such as ``query``, error messages);
+* print the list names with ``listName(set)`` (from ``libs/list.ftl``);
+* inside an element where a Vue application is mounted, print the values in an element with ``v-pre``.
+
+The ``check-templates.sh`` script, in the ``tools`` folder of the distribution, lists the lines of the custom templates to be changed. See the `Mica upgrade notes <https://github.com/obiba/mica2/blob/master/UPGRADE.md>`_ for the details.
+
 Adding Pages
 ~~~~~~~~~~~~
 
@@ -594,7 +610,7 @@ Translations
 The translations are performed in the following order, for a given ``locale``:
 
 1. check for the message key in the messages_<locale>.properties (at different locations)
-2. check for the message key in the <locale> JSON object as defined the **Administration > Translations** section of the administration interface
+2. check for the message key in the <locale> JSON object as defined in the **Settings > Translations** section of the administration application
 
 For the messages_* properties, the translations can be added/overridden as follows:
 
