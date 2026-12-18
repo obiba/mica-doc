@@ -29,7 +29,7 @@ Some configuration and data are stored in local files and must be backup explici
 
 **Restore**
 
-Mica application includes its own internal upgrade mechanism, then when restoring the runtime environment with a more recent version of Mica, the upgrade process will be automatically triggered. Still, it is recommended to look at the release notes on `obiba.org <https://www.obiba.org>`_ to verify if there are any manual upgrade actions: if this is the case, restore the Mica server one version after the other.
+Mica application includes its own internal upgrade mechanism, then when restoring the runtime environment with a more recent version of Mica, the upgrade process will be automatically triggered. Still, it is recommended to look at the `Mica upgrade notes <https://github.com/obiba/mica2/blob/master/UPGRADE.md>`_ to verify if there are any manual upgrade actions: if this is the case, restore the Mica server one version after the other.
 
 MongoDB
 -------

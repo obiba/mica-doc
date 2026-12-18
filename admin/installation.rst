@@ -89,10 +89,14 @@ A typical `docker compose <https://docs.docker.com/compose/>`_ file (including a
                 ports:
                         - "8872:8082"
                 depends_on:
-                        - mongo
-                        - agate
-                        - opal
-                        - es8
+                        mongo:
+                                condition: service_healthy
+                        es8:
+                                condition: service_started
+                        agate:
+                                condition: service_started
+                        opal:
+                                condition: service_started
                 environment:
                         - JAVA_OPTS=-Xmx2G
                         - MICA_ADMINISTRATOR_PASSWORD=${MICA_ADMINISTRATOR_PASSWORD}
@@ -106,6 +110,12 @@ A typical `docker compose <https://docs.docker.com/compose/>`_ file (including a
                         - /opt/mica:/srv
         mongo:
                 image: mongo:8.0
+                healthcheck:
+                        test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+                        interval: 5s
+                        timeout: 5s
+                        retries: 20
+                        start_period: 30s
         opal:
                 image: obiba/opal
                 ports:
@@ -160,32 +170,63 @@ A typical `docker compose <https://docs.docker.com/compose/>`_ file (including a
 
 Then environment variables that are exposed by this image are:
 
-================================= =========================================================================
-Environment Variable              Description
-================================= =========================================================================
-``JAVA_OPTS``                     Java VM arguments.
-``MICA_ADMINISTRATOR_PASSWORD``   Mica administrator password, required and set at first start.
-``MICA_PUBLIC_URL``               Public base URL of the server (optional). Applied only when not already set in the administration settings.
-``MICA_PORTAL_URL``               Public base URL of the portal (optional). Applied only when not already set in the administration settings.
-``MONGO_HOST``                    MongoDB server host.
-``MONGO_PORT``                    MongoDB server port, default is ``27017``.
-``MONGO_DB``                      MongoDB database name, default is ``mica``.
-``MONGO_USER``                    MongoDB user name (optional).
-``MONGO_PASSWORD``                MongoDB user password (optional).
-``MONGODB_URI``                   Replaces the above MongoDB variables, represents the MongoDB URI without the `mongodb://` prefix.
-``OPAL_URL``                      Opal server URL (optional).
-``OPAL_HOST``                     [Deprecated, use ``OPAL_URL``] Opal server host (optional).
-``OPAL_PORT``                     [Deprecated, use ``OPAL_URL``] Opal server port, default is ``8443``.
-``AGATE_URL``                     Agate server URL.
-``AGATE_HOST``                    [Deprecated, use ``AGATE_URL``] Agate server host.
-``AGATE_PORT``                    [Deprecated, use ``AGATE_URL``] Agate server port, default is ``8444``.
-``ELASTICSEARCH_HOST``            Elasticserch server host.
-================================= =========================================================================
+.. list-table::
+  :widths: 30 70
+  :header-rows: 1
+
+  * - Environment Variable
+    - Description
+  * - ``JAVA_OPTS``
+    - Java VM arguments, default is ``-Xmx2G``. Read at every start.
+  * - ``MICA_ADMINISTRATOR_PASSWORD``
+    - Password of the ``administrator`` user, required.
+  * - ``MICA_ANONYMOUS_PASSWORD``
+    - Password of the ``anonymous`` user (optional).
+  * - ``MICA_PUBLIC_URL``
+    - Public base URL of the server (optional). Applied only when not already set in the administration settings.
+  * - ``MICA_PORTAL_URL``
+    - Public base URL of the portal (optional). Applied only when not already set in the administration settings.
+  * - ``MONGO_HOST``
+    - MongoDB server host. Without ``MONGODB_URI`` nor ``MONGO_HOST``, Mica connects to ``localhost:27017/mica``.
+  * - ``MONGO_PORT``
+    - MongoDB server port, default is ``27017``.
+  * - ``MONGO_DB``
+    - MongoDB database name, default is ``mica``.
+  * - ``MONGO_USER``
+    - MongoDB user name (optional), authenticated against the ``admin`` database. Requires ``MONGO_PASSWORD``.
+  * - ``MONGO_PASSWORD``
+    - MongoDB user password (optional).
+  * - ``MONGODB_URI``
+    - Replaces the above MongoDB variables, represents the MongoDB URI without the ``mongodb://`` prefix (``host:port/db?options``).
+  * - ``OPAL_URL``
+    - Opal server URL (optional), e.g. ``http://opal:8080``.
+  * - ``OPAL_HOST``
+    - [Deprecated, use ``OPAL_URL``] Opal server host (optional), used to build ``http://OPAL_HOST:OPAL_PORT``.
+  * - ``OPAL_PORT``
+    - [Deprecated, use ``OPAL_URL``] Opal server port, default is ``8080``.
+  * - ``OPAL_USERNAME``
+    - Name of the Opal user Mica connects with (optional).
+  * - ``OPAL_PASSWORD``
+    - Password of the Opal user (optional).
+  * - ``AGATE_URL``
+    - Agate server URL, e.g. ``http://agate:8081``.
+  * - ``AGATE_HOST``
+    - [Deprecated, use ``AGATE_URL``] Agate server host, used to build ``http://AGATE_HOST:AGATE_PORT``.
+  * - ``AGATE_PORT``
+    - [Deprecated, use ``AGATE_URL``] Agate server port, default is ``8081``.
+  * - ``ELASTICSEARCH_HOST``
+    - Elasticsearch server host. Replaces ``localhost`` in the ``site.properties`` of every installed version of the search plugin.
+
+The environment variables are applied to the configuration at the first start of the container. When the image bundles a newer version of an installed plugin (e.g. the search plugin), this version is installed at start with the settings of the previous one. The ``MICA_HOME`` folder is ``/srv`` in the container and is declared as a volume. The image runs Mica as the ``mica`` user (uid and gid ``10041``), it can also be started directly as this user (e.g. ``--user 10041:10041``, or ``runAsUser: 10041`` on Kubernetes), the ownership of the volume being then to be arranged. See the `docker-mica <https://github.com/obiba/docker-mica>`_ repository for more details.
 
 Upgrade
 -------
 
-The upgrade procedures are handled by the application itself.
+The upgrade procedures are handled by the application itself. Some versions however require manual actions from the system administrator, before or after the upgrade: read the `Mica upgrade notes <https://github.com/obiba/mica2/blob/master/UPGRADE.md>`_ and go through every version between the one installed and the one being deployed.
+
+.. warning::
+
+  Mica 8.0 contains breaking changes: the custom portal templates must be updated for auto-escaping (see :ref:`pub-templates-escaping`), the search plugin settings must be copied into the newly installed plugin version, and the data access forms must be saved and published again in the new form builder. See the `Mica upgrade notes <https://github.com/obiba/mica2/blob/master/UPGRADE.md>`_ for the detailed steps.
 
 Debian Package Upgrade
 ~~~~~~~~~~~~~~~~~~~~~~

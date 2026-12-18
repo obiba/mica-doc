@@ -74,10 +74,15 @@ When configured this way, Mica will:
 
   Because having a search engine is an absolute requirement, Mica server will check at startup that there is a plugin of type ``mica-search``. If the configured plugin cannot be downloaded (network issue), the Mica startup will fail and you will need to install the plugin manually.
 
+Administration Installation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The plugins can be installed, configured, updated and uninstalled from the administration application, in **Settings > Plugins** (see :doc:`../web-user-guide/admin/system/plugins`). The plugins are downloaded from the update site. Installations and uninstallations are effective after the server is restarted.
+
 Manual Installation
 ~~~~~~~~~~~~~~~~~~~
 
-For all other plugin types (and as an alternative for search plugins), plugins can be installed manually by downloading and extracting them. The manual installation procedure should be performed as follow:
+Plugins can also be installed manually by downloading and extracting them. The manual installation procedure should be performed as follow:
 
 * Download the plugin of interest (zip file) from `OBiBa Plugins Repository <http://obiba.org/pages/plugins/>`_
 * Unzip plugin package in **MICA_HOME/plugins** folder. Note that the plugin folder name does not matter, Mica will discover the plugin through the plugin.properties file that is expected to be found in the plugin folder
@@ -112,7 +117,18 @@ Inside the plugin's folder, a properties file, plugin.properties, has two sectio
 * The required properties that describe the plugin (name, type, version etc.)
 * Some default properties required at runtime (path to third-party executables for instance).
 
-Still in the plugin's folder, a site-specific properties file, site.properties, is to be used for defining the local configuration of the plugin. Note that this file will be copied when upgrading the plugin.
+Still in the plugin's folder, a site-specific properties file, site.properties, is to be used for defining the local configuration of the plugin. It can also be edited from **Settings > Plugins** (*Configure* action). Note that this file will be copied when upgrading the plugin from the administration application, but not when a new version of the search plugin is installed at startup: copy then the site.properties (and elasticsearch.yml if it was customised) of the previous version into the new plugin folder.
+
+Search Sorting
+~~~~~~~~~~~~~~
+
+Starting with ``mica-search-es8`` 2.1.0 (installed at startup by Mica 8.0), the names and acronyms of networks, studies and datasets, and the variable names, are sorted ignoring case and accents. This requires the indices to be rebuilt (**Settings > Indexing > Rebuild all indices**). To keep the case-sensitive order, set in the plugin's site.properties:
+
+.. code-block:: properties
+
+  sort.caseInsensitive=false
+
+and restart Mica (no index rebuild is needed).
 
 Switching Between Search Engines
 ---------------------------------

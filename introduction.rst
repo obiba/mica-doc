@@ -11,7 +11,7 @@ Application                                   Description
 Mica Server	                                  Java server providing web services (REST) for managing, storing, searching Mica Domain content and communicating with other servers listed below.
 `Opal Server <http://opaldoc.obiba.org>`_	    Optional Java server providing web services (REST) for importing, transforming and analyzing study variables.
 `Agate Server <http://agatedoc.obiba.org>`_   Java server providing web services (REST) for user management and notifications.
-Mica Web Application                          Front-end to Mica Server providing client interface to manage Mica Domain content as well as to administrate and configure access permissions and secure connections.
+Mica Web Application                          Front-end to Mica Server (served at /admin) providing client interface to manage Mica Domain content as well as to administrate and configure access permissions and secure connections.
 Mica Python Client                            Python front-end to Mica server providing services for administrative command-line and automation tasks.
 Mica R Client                                 R front-end to Mica server providing services for Mica content analysis and reporting.
 ============================================= ======================================================

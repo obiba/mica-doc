@@ -1,52 +1,79 @@
 General
 =======
 
-Summary
--------
-
-The *Administration* menu is available to users with the role ``mica-administrator``. This menu gives access to server configuration and status.
+Go to **Settings > General** to define the general Mica configuration.
 
 .. _admin-general-properties:
 
 Properties
 ----------
 
-This section allows to define all general Mica configuration as
-`Server Identification`, `Content`, `Data Source` and `Documents Sections`.
+The properties are organized in sections, each one edited with its *Edit* button.
 
-+-----------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-| Section               | Name                                   | Description                                                                                                        |
-+=======================+========================================+====================================================================================================================+
-| Server Identification | Name                                   | The name of the organization using this instance of Mica server. It will be used when sending notification emails. |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Public URL                             | Public base URL of the server. It will be used when sending notification emails.                                   |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Portal URL                             | Public base URL of the portal that will be used when sharing drafts.                                               |
-+-----------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-| Content               | Languages                              | The languages in which the data pertaining to studies, networks and/or datasets will be entered in Mica.           |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Default Character Set                  | The character set with which the data will be entered in Mica e.g. , UTF-8, iso-8859-1, etc.                       |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Open access                            | If checked, access to published documents will be opened to everyone.                                              |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Taxonomies for Annotation by Vocabulary| The list of variable taxonomies used in individual study annotation by vocabulary.                                 |
-+-----------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-| Data Source           | Primary Opal server Public URL         | This Opal server is the primary source of variables and data summaries. (see below)                                |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Participant Privacy Threshold          | No data summary will be returned from Opal if the number of participants is below this threshold.                  |
-+-----------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-| Application Scope     | Single study enabled                   | If checked, only one study is present in Mica                                                                      |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Network section enabled                | If checked, n etwork section is accessible.                                                                        |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Single network enabled                 | If checked, only one network is present in Mica.                                                                   |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Collected datasets section enabled     | If checked, collected datasets section is accessible.                                                              |
-|                       +----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
-|                       | Harmonization protocols section enabled| If checked, harmonization protocols section is accessible.                                                         |
-+-----------------------+----------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+.. list-table::
+  :widths: 20 25 55
+  :header-rows: 1
 
-To edit a field, click on "Edit" and edit or modify the content the fields therein.
+  * - Section
+    - Name
+    - Description
+  * - Server identification
+    - Name
+    - Name of the organization using this instance of Mica server. It will be used when sending notification emails.
+  * -
+    - Public URL
+    - Public base URL of the server. It will be used when sending notification emails.
+  * -
+    - Portal URL
+    - Public base URL of the organisation portal, used when sharing drafts.
+  * -
+    - Use the public URL to build the draft document shared links
+    - Show the non-published version of a document in the Mica public pages instead of the portal pages.
+  * - Data source
+    - Primary Opal server public URL
+    - The Opal server that is the source of variables and data summaries when no study-specific one is defined (see below).
+  * -
+    - Participant privacy threshold
+    - No data summary will be returned if the number of participants is below this threshold.
+  * - Content edition
+    - Languages
+    - The languages in which the content (studies, networks, datasets...) is captured. Language updates require re-indexing the content.
+  * -
+    - Default character set
+    - The character set with which the data are entered in Mica, e.g. UTF-8.
+  * - Content access
+    - Open access
+    - If checked, access to published documents is opened to everyone.
+  * -
+    - Access to variable summary statistics
+    - Whether the user must be identified to access the variable summary statistics and the contingency tables.
+  * -
+    - Sign-up enabled, Sign-up with password, Sign-up groups
+    - Whether new users can sign up, with a password (the user is then active without email validation), and the groups automatically applied to new users.
+  * - Sections
+    - Repository, single study, network, single network, collected datasets, harmonization protocols, project, data access sections enabled
+    - The sections of the portal and of the administration application. The administration menus follow the enabled sections.
+  * -
+    - Import studies and initiatives feature enabled
+    - Studies and initiatives can be imported from another Mica server.
+  * -
+    - Taxonomies for annotation by vocabulary
+    - The list of variable taxonomies used in individual study annotation by vocabulary.
+  * -
+    - Comments required
+    - Make adding a revision comment mandatory when saving a document.
+  * - Lists
+    - Carts, lists and their limits
+    - The carts of variables, studies and networks, the lists of variables, their maximum number and size and their life span.
+  * - Documents comparison and export
+    - Studies and networks comparison and export
+    - Enable comparing and exporting studies and networks from the carts or the search page, and the maximum number of documents to compare.
+  * - Data analyses
+    - Contingency table, variable set analysis
+    - The availability of some advanced data analyses services (that may require proper permissions, see below).
+  * - Content metrics summary
+    - Variables, projects, data access requests metrics enabled
+    - Show these counts in the administration application and the portal home page.
 
 .. note::
   **Server Identification URLs**
@@ -56,70 +83,69 @@ To edit a field, click on "Edit" and edit or modify the content the fields there
 .. note::
   **Terminology**
 
-  By the *primary* Opal server , we mean the Opal server on which Mica looks for data if no other Opal is specified in a study definition.
-  Initially, the primary Opal server is set in Mica Configuration Files , but that entry is overridden by what you enter in here.
-
+  By the *primary* Opal server, we mean the Opal server on which Mica looks for data if no other Opal is specified in a study definition. Initially, the primary Opal server is set in the Mica configuration files, but that entry is overridden by what you enter in here.
 
 .. note::
   **Notifications**
 
-  Mica requires Agate to send email notifications, which should be configured in Mica Configuration Files .
+  Mica requires Agate to send email notifications, which should be configured in the Mica configuration files.
 
 Membership Roles
 ----------------
 
-Networks and Studies can have a list of members associated with them, which are
-grouped in roles. The list of available roles can be edited and by default the
-roles contact and investigator are present.
+Networks, initiatives and studies can have a list of members, which are grouped in roles. The list of available roles can be edited and ordered (the order applies to the members lists), by default the roles *investigator* and *contact* are present. To change the label of a role, add a translation with the ``contact.label.`` prefix (see :doc:`translation`).
 
 .. note::
-  Removing a role from the system is permanent and affects all networks and studies in Mica, i.e. removing and role and recreating it
-  again with the same identifier, won't recover the list of members for that role. However you can still recover the list of members if you
-  revert to an old revision where the role was defined in the system.
+  Removing a role from the system removes the members with this role from all the documents (studies, networks): removing a role and recreating it again with the same identifier won't recover the list of members for that role. However you can still recover the list of members if you revert to an old revision where the role was defined in the system.
+
+Permissions
+-----------
+
+.. list-table::
+  :widths: 30 70
+
+  * - **Opal views permissions**
+    - Users or groups allowed to download Opal views from the lists of variables. These views can then be imported in Opal.
+  * - **Contingency table permissions**
+    - Users or groups allowed to perform contingency table analyses on any accessible dataset. When no permission is defined, any authenticated user is granted access to contingency tables.
 
 Encryption keys
 ---------------
 
-This section presents the tool related to the encryption–through HTTPS–of
-transactions between Mica and its clients by means of a trusted or a
-self-signed certificate.
+HTTPS connection requires to have a private key and a public key (certificate) defined. A self-signed key pair is available by default, you can provide your own.
 
 .. note::
-  In the instruction below, when you are told to cut and paste the content of the certificate, private key or of an *.pem file, make sure that
-  you copy **all** content, that is **including** the lines containing " -----BEGIN XXXXXXXX-----" and " -----END XXXXXXXX----- ".
+  In the instructions below, when you are told to cut and paste the content of the certificate, private key or of a \*.pem file, make sure that you copy **all** the content, that is **including** the lines containing "-----BEGIN XXXXXXXX-----" and "-----END XXXXXXXX-----".
 
 Create Key Pair
 ~~~~~~~~~~~~~~~
 
-Go to **Administration > Encryption Keys**:
+In **Settings > General**, *Encryption keys* section:
 
-* Click on the *Add Keys* drop-down.
-* Select *Create Key Pair*.
+* Click on the *Add keys* drop-down and select *Create key pair*.
 * Fill in the form and click on *Save*.
-* Click on the *Download Certificate* button under the section title
-   *Encryption Keys*.
-
+* Click on the *Download certificate* button.
 
 Your certificate (\*.pem file) should automatically be downloaded on your computer.
 
 Import Key Pair
 ~~~~~~~~~~~~~~~
 
-Go to **Administration > Encryption Keys**:, click on the *Add Keys* drop-down and select *Import Key Pair*.
+In **Settings > General**, *Encryption keys* section, click on the *Add keys* drop-down and select *Import key pair*.
 
-Here you may use (1) certificate and (2) private key that you got from your institution's IT department. Note that:
+Here you may use the certificate and the private key that you got from your institution's IT department. Note that:
 
-* Both the certificate and the private key must in PEM format i.e., you can read them and the file starts with a ----- BEGIN [...].
+* Both the certificate and the private key must be in PEM format, i.e. you can read them and the file starts with a ``-----BEGIN [...]``.
 * You must copy the certificate (or the content of the \*.crt file) in the public key box and the private key (or the content of the \*.key file) in the private key box.
 
-In either case, you finish by clicking on *Save*. Finally, in order for the changes to be taken in account you need to restart Mica with
+In either case, in order for the changes to be taken in account you need to restart Mica with
 
 .. code-block:: bash
 
   sudo systemctl restart mica2
 
-Opals Credentials
------------------
+Opal Credentials
+----------------
 
 In order to establish a secured connection with an Opal server, you must create a user in Opal along with the proper permissions, tell Mica to communicate with that Opal using this user. To do so, there are various scenarios available: you may connect to Opal by means of an SSL certificate or via password/token authentication, these methods are explained in the following three sub-sections. Finally, the last section is about the permission of the user you created in Opal.
 
@@ -127,10 +153,7 @@ In order to establish a secured connection with an Opal server, you must create 
   In any scenario and for security reasons, never let Mica connect to an Opal as Opal's administrator. You must configure a specific user
   with appropriate reading permissions.
 
-In **Administration > Opal Credentials** When you click on the drop-down menu
-*Add Opal Credentials* under the subsection title "Opal Credentials", you are
-presented with three choices, each corresponding to one of the next three
-subsections.
+In **Settings > General**, *Opal credentials* section, the *Add Opal credential* drop-down offers the choices *Create key pair*, *Import key pair*, *User name* and *Personal access token*, described in the next subsections.
 
 Create Key Pair
 ~~~~~~~~~~~~~~~
@@ -138,12 +161,12 @@ Create Key Pair
 With this first option, you can create a certificate directly in Mica with
 which you can create a user in Opal. In order to proceed that way:
 
-* Select "Create" in the drop down menu *Add Opal Credential*.
+* Select *Create key pair* in the *Add Opal credential* drop-down.
 * Fill in the necessary information to create the certificate and click on
    "Save".
-* The Opal you described at point 2 should now appear in the list under the
-   *Add Opal Credential* drop-down. At the end of the line for that Opal, click
-   on the download button in the Action column to download the \*.pem file
+* The Opal you described should now appear in the list of Opal credentials.
+   At the end of the line for that Opal, click
+   on the *Download certificate* button in the Actions column to download the \*.pem file
    which is the certificate created taking in account the information you
    entered for that Opal and which will be use to add a user with certificate
    below.
@@ -166,15 +189,15 @@ Import Key Pair
 ~~~~~~~~~~~~~~~
 
 In the case that you have already have a pair of keys, you may import it here
-to secure the communication with Opal. You may select "Import" and:
+to secure the communication with Opal. Select *Import key pair* and:
 
 * Fill in the fields (Opal's URL, public and private keys) appropriately.
 
    .. note::
      Restrictions on how to fill the public key and private key fields using \*.pem , \*.crt and \*.key files are the same as in
-     **Encryption Keys > Import a Certificate** above.
-* You can now proceed as in the instruction to Create a Certificate starting
-   from point 4.
+     **Encryption keys > Import Key Pair** above.
+* You can now proceed as in the instructions of *Create Key Pair* above, from
+   the certificate download.
 
 The user should now be in the list and you'll be done after restarting Mica server.
 
@@ -191,7 +214,7 @@ In Opal:
 
 In Mica:
 
-With that user's credentials, i.e. username and password, you select the "User Name" item in the "Add Opal Credential" button. You fill in the form using Opal's URL and the credentials of the user you created in Opal.
+With that user's credentials, i.e. username and password, you select the *User name* item in the *Add Opal credential* drop-down. You fill in the form using Opal's URL and the credentials of the user you created in Opal.
 
 Personal Access Token
 ~~~~~~~~~~~~~~~~~~~~~
@@ -214,7 +237,7 @@ See also the `Opal documentation <https://opaldoc.obiba.org>`_ for making these 
 
 In Mica:
 
-You select the "Personal Access Token" item in the "Add Opal Credential" button. You fill in the form using Opal's URL and the token of the user you created in Opal.
+You select the *Personal access token* item in the *Add Opal credential* drop-down. You fill in the form using Opal's URL and the token of the user you created in Opal.
 
 Give Permissions to Mica in Opal
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
